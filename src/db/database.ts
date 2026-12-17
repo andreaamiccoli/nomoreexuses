@@ -20,7 +20,7 @@ export class DispensaSmartDB extends Dexie {
 
   constructor(name = 'DispensaSmartDB') {
     super(name);
-    this.version(1).stores({
+    this.version(2).stores({
       categories: '&id, name',
       subFolders: '&id, categoryId, parentId, name',
       pantryItems: '&id, name, categoryId, subFolderId',
