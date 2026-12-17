@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { BottomNav } from './components/BottomNav';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ShareCodeModal } from './components/ShareCodeModal';
 import { SyncBadge } from './components/SyncBadge';
 import { applyFontZoom, getFontZoom, getRoomCode, setRoomCode } from './services/storage';
@@ -34,8 +35,9 @@ export function App() {
   };
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <div className="min-h-screen bg-[#0f0f11] pb-24 text-white">
+    <ErrorBoundary>
+      <HashRouter>
+        <div className="min-h-screen bg-[#0f0f11] pb-24 text-white">
         <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#0f0f11]/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
             <div>
@@ -75,8 +77,9 @@ export function App() {
           onSave={handleSaveRoomCode}
           onClose={roomCode ? () => setShareModalOpen(false) : undefined}
         />
-      </div>
-    </BrowserRouter>
+        </div>
+      </HashRouter>
+    </ErrorBoundary>
   );
 }
 
