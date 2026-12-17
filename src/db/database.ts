@@ -18,7 +18,7 @@ export class DispensaSmartDB extends Dexie {
   recipes!: Table<Recipe, string>;
   mealPlans!: Table<MealPlan, string>;
 
-  constructor(name = 'DispensaSmartDB') {
+  constructor(name = 'DispensaSmartAppDB') {
     super(name);
     this.version(2).stores({
       categories: '&id, name',
